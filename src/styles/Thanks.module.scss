@@ -1,59 +1,65 @@
+@use '@carbon/styles/scss/type';
+@use '@carbon/styles/scss/breakpoint';
+@use '@carbon/styles/scss/theme';
+@use '@carbon/styles/scss/spacing';
+@use '@carbon/styles/scss/motion';
+
 .thanks {
-    @include carbon--type-style('display-02');
+    @include type.type-style('display-02');
     font-size: 144px;
     background: linear-gradient(35deg, #92eeee, #a66efa);
     display: inline-block;
     background-size: 200% 200%;
     -webkit-text-fill-color: transparent;
     -webkit-background-clip: text;
-    margin: $spacing-08 0 10rem 0;
-    @include carbon--breakpoint('md') {
+    margin: spacing.$spacing-08 0 10rem 0;
+    @include breakpoint.breakpoint('md') {
       font-size: 10vw;
     }
-    @include carbon--breakpoint('lg') {
+    @include breakpoint.breakpoint('lg') {
       font-size: 50px;
     }
     animation: gradient 2s ease infinite;
 }
   
   .list .link {
-    @include carbon--type-style('body-short-02');
-    margin-bottom: $spacing-03;
+    @include type.type-style('body-short-02');
+    margin-bottom: spacing.$spacing-03;
     position: relative;
     display: inline-block;
-    transition: color $transition--base;
+    transition: color motion.$duration-fast-01;
     color: white;
     text-decoration: none;
-    margin-left: $spacing-05;
+    margin-left: spacing.$spacing-05;
   
     &:hover {
-      color: $carbon--blue-40;
+      color: theme.$carbon--blue-40;
       &::before {
-        color: $carbon--blue-40;
+        color: theme.$carbon--blue-40;
       }
     }
   
     &:before {
       content: '\21B3'; //"↳"
       position: absolute;
-      left: -$spacing-05;
+      left: -spacing.$spacing-05;
       color: white;
-      transition: color $transition--base;
+      transition: color motion.$duration-fast-01;
       cursor: pointer;
     }
   }
   
   .paragraph {
-    @include carbon--type-style('body-long-01');
+    @include type.type-style('body-long-01');
     font-size: 1.25rem;
     line-height: 1.5;
     max-width: 500px;
-    margin-bottom: $spacing-06;
+    margin-bottom: spacing.$spacing-06;
   }
   
   .heading {
-    @include carbon--type-style('expressive-heading-04', true);
-    margin-bottom: $spacing-06;
+    @include type.type-style('expressive-heading-04', true);
+    margin-bottom: spacing.$spacing-06;
     padding-top: 5rem;
   }
   
@@ -61,16 +67,16 @@
     margin: 0;
     max-width: 100%;
     min-height: calc(100vh - 455px);
-    padding-left: $spacing-07;
-    padding-right: $spacing-07;
+    padding-left: spacing.$spacing-07;
+    padding-right: spacing.$spacing-07;
   
-    @include carbon--breakpoint('lg') {
+    @include breakpoint.breakpoint('lg') {
       padding-left: calc(
         25% + 2rem
       ); //2rem to account for 2rem left padding default on grid
     }
   
-    @include carbon--breakpoint('max') {
+    @include breakpoint.breakpoint('max') {
       padding-left: 400px;
     }
   }

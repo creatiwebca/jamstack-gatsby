@@ -1,3 +1,6 @@
+@use '@carbon/styles/scss/breakpoint';
+@use '@carbon/styles/scss/spacing';
+
 //Dots background pattern
 .homepage--dots {
   position: fixed;
@@ -22,12 +25,12 @@
   padding-top: 100%;
   position: relative;
 
-  @include carbon--breakpoint('md') {
+  @include breakpoint.breakpoint('md') {
     padding-top: 50%;
   }
 
   // Match max height at lg breakpoint
-  @include carbon--breakpoint('lg') {
+  @include breakpoint.breakpoint('lg') {
     padding: 0;
     height: 560px;
   }
@@ -47,19 +50,19 @@
   padding-left: 0;
   padding-right: 0;
 
-  @include carbon--breakpoint('md') {
-    padding-left: $spacing-05;
-    padding-right: $spacing-05;
+  @include breakpoint.breakpoint('md') {
+    padding-left: spacing.$spacing-05;
+    padding-right: spacing.$spacing-05;
   }
 
-  @include carbon--breakpoint('lg') {
+  @include breakpoint.breakpoint('lg') {
     margin-top: 0;
   }
 
   .bx--aspect-ratio--2x1::before {
     padding-top: 100%;
 
-    @include carbon--breakpoint('md') {
+    @include breakpoint.breakpoint('md') {
       padding-top: 50%;
     }
   }
@@ -71,6 +74,6 @@
 }
 
 .homepage-feature {
-  margin-top: $spacing-09;
+  margin-top: spacing.$spacing-09;
 }
 

@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import { Form, FormGroup, TextInput, TextArea, Button } from 'carbon-components-react';
+import { Form, FormGroup, TextInput, TextArea, Button } from '@carbon/react';
 import { Row, Column } from 'gatsby-theme-carbon/src/components/Grid';
 import { mbItems, mtButton } from './formGetinTouch.scss'
 

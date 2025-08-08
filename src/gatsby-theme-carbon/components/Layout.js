@@ -10,7 +10,7 @@ import Switcher from 'gatsby-theme-carbon/src/components/Switcher';
 import Footer from 'gatsby-theme-carbon/src/components/Footer';
 import Container from 'gatsby-theme-carbon/src/components/Container';
 import { Close20 } from '@carbon/icons-react';
-import { Button } from 'carbon-components-react';
+import { Button } from '@carbon/react';
 
 import 'gatsby-theme-carbon/src/styles/index.scss';
 import {

@@ -1,3 +1,9 @@
+@use '@carbon/styles/scss/type';
+@use '@carbon/styles/scss/breakpoint';
+@use '@carbon/styles/scss/theme';
+@use '@carbon/styles/scss/spacing';
+@use '@carbon/styles/scss/functions' as funcs;
+
 .layout :global {
     .bx--header {
       top: 2rem;
@@ -44,38 +50,38 @@
   }
   
   .banner {
-    @include carbon--type-style('heading-01');
+    @include type.type-style('heading-01');
     position: fixed;
     top: 0;
     width: 100%;
-    z-index: z('floating');
+    z-index: funcs.z('floating');
     display: flex;
     align-items: center;
     justify-content: space-between;
     height: 32px;
-    padding-left: $spacing-05;
-    color: $text-02;
-    background: $carbon--yellow-30;
+    padding-left: spacing.$spacing-05;
+    color: theme.$text-02;
+    background: theme.$carbon--yellow-30;
   }
   
   .banner-close,
   .banner-close:hover {
-    background: $carbon--yellow-30 !important;
-    color: $text-02;
+    background: theme.$carbon--yellow-30 !important;
+    color: theme.$text-02;
   }
   
   .full-name {
     display: none;
   }
   
-  @include carbon--breakpoint('md') {
+  @include breakpoint.breakpoint('md') {
     .full-name {
       display: inline;
     }
   }
   
   .banner a {
-    color: $text-02;
-    @include carbon--type-style('body-short-01');
+    color: theme.$text-02;
+    @include type.type-style('body-short-01');
   }
   

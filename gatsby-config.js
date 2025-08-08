@@ -10,35 +10,19 @@ module.exports = {
   pathPrefix: `/cds`,
   plugins: [
     {
-      resolve: 'gatsby-plugin-google-marketing-platform',
+      resolve: `gatsby-plugin-google-gtag`,
       options: {
-        dataLayer: {
-          // Preset dataLayer values
-          gaPropertyId: process.env.GATSBY_GOOGLE_ANALYTICS_TRACKING_ID || "none",
-        },
-        tagmanager: {
-          id: process.env.GATSBY_GOOGLE_TAGMANAGER_ID || "none",
-          params: {
-            // GTM URL Parameters
-            // Ex: https://www.googletagmanager.com/gtm.js?id=[ID]&gtm_cookies_win=x
-            gtm_cookies_win: 'x',
-            // Include GTM in development.            
-    
-            // Name of the event that is triggered
-            // on every Gatsby route change.
-            //
-            // Defaults to gatsby-route-change
-            routeChangeEventName: process.env.GATSBY_ROUTE_CHANGE || "none",
-          }
-        },
-        analytics: {
-          id: process.env.GATSBY_GOOGLE_ANALYTICS_TRACKING_ID || "none",
-        },
-        optimize: {
-          id: process.env.GATSBY_GOOGLE_OPTIMIZE_TRACKING_ID || "none",
-          activateOn: true,
-        },
-      }
+        trackingIds: [process.env.GATSBY_GOOGLE_ANALYTICS_TRACKING_ID || "none"],
+      },
+    },
+    {
+      resolve: "gatsby-plugin-google-tagmanager",
+      options: {
+        id: process.env.GATSBY_GOOGLE_TAGMANAGER_ID || "none",
+        includeInDevelopment: false,
+        defaultDataLayer: { platform: "gatsby" },
+        routeChangeEventName: process.env.GATSBY_ROUTE_CHANGE || "gatsby-route-change",
+      },
     },
     {
       resolve: 'gatsby-plugin-manifest',
@@ -60,10 +44,8 @@ module.exports = {
         additionalFontWeights: ['200', '200i'],
         mdxExtensions: ['.mdx'],
         titleType: 'page',
-        mediumAccount: '@creatiwebca',
       },
     },
-    'gatsby-plugin-netlify-cache',
     `gatsby-plugin-sitemap`,
   ],
 };

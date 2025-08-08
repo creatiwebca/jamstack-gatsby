@@ -1,22 +1,26 @@
+@use '@carbon/styles/scss/breakpoint';
+@use '@carbon/styles/scss/theme' as theme;
+@use '@carbon/styles/scss/utilities/focus-outline';
+
 // This is where your application styles could go.
-@import 'homepage';
-@import 'mixins';
-@import 'src/components/HomepageVideo/homepage-video.scss';
+@use 'homepage';
+@use 'mixins';
+@use '../components/HomepageVideo/homepage-video.scss' as homepage-video;
 
 :global(.bx--feature-card__link){
   &:focus{
-    outline: 2px solid var(--cds-focus, $orange-40) !important;
+    outline: 2px solid var(--cds-focus, mixins.$orange-40) !important;
   }  
 }
 
 :global(a){
   &:focus{
-    outline: 2px solid var(--cds-focus, $orange-40) !important;
+    outline: 2px solid var(--cds-focus, mixins.$orange-40) !important;
   }  
 }
 
 :global(.headerName-orange){
-  color: $orange-40;
+  color: mixins.$orange-40;
 }
 
 :global(.container--dark a.#{$prefix}--link,
@@ -25,27 +29,27 @@
 .container--dark a.#{$prefix}--link:active:visited,
 .container--dark a.#{$prefix}--link:active:visited:hover ){
   border: none;
-  color: $orange-40;
+  color: mixins.$orange-40;
 }
 
 :global(.container--dark a:focus){
-  outline-color: $orange-40;
+  outline-color: mixins.$orange-40;
 }
 
 :global(.bx--btn--primary){
-  background: $orange-40; 
+  background: mixins.$orange-40;
   &:hover{
-    background: $orange-40;
+    background: mixins.$orange-40;
   }
 }
 
 :global(.bx--text-input), :global(.bx--text-area), :global(.bx--select-input){
   &:focus{
-    outline: 2px solid var(--cds-focus, $orange-40);
+    outline: 2px solid var(--cds-focus, mixins.$orange-40);
     outline-offset: -2px;
   }
   &:active{
-    outline: 2px solid var(--cds-focus, $orange-40);
+    outline: 2px solid var(--cds-focus, mixins.$orange-40);
     outline-offset: -2px;
   }
 }
@@ -54,7 +58,7 @@
   &:focus{
     &:before{
       box-sizing: border-box;
-      border: 2px solid var(--cds-focus, $orange-40);
+      border: 2px solid var(--cds-focus, mixins.$orange-40);
     }    
   }  
 }
@@ -62,7 +66,7 @@
 .container .#{$prefix}--grid {
   margin: 0;
 
-  @include carbon--breakpoint('lg') {
+  @include breakpoint.breakpoint('lg') {
     padding-left: calc(
       5% + 2rem
     ); //2rem to account for 2rem left padding default on grid
@@ -71,47 +75,47 @@
 }
 
 div [class*='Video-module--video-button']{
-  background-color: $orange-40;
+  background-color: mixins.$orange-40;
   &:hover{
-      background-color: $orange-40;
+      background-color: mixins.$orange-40;
   }
   &:focus{
-      outline: 2px solid $orange-40;    
+      outline: 2px solid mixins.$orange-40;
   }
 }
 
 [class*='Link-module--link']{
-  color: $orange-40 !important;
+  color: mixins.$orange-40 !important;
   &:hover{
-      color: $orange-40;
+      color: mixins.$orange-40;
   }
   &:focus{
-      outline: 2px solid $orange-40;    
+      outline: 2px solid mixins.$orange-40;
   }
 }
 
 [class*='AutolinkHeader-module--anchor']{
   svg{
-    fill: $orange-40;
+    fill: mixins.$orange-40;
   }
   &:focus{
-    outline: 2px solid $orange-40;
+    outline: 2px solid mixins.$orange-40;
   }
 }
 
 [class*='BackToTopBtn-module--button']{  
   &:focus{
-    outline: 2px solid $orange-40;
-    border: 2px solid $orange-40;
+    outline: 2px solid mixins.$orange-40;
+    border: 2px solid mixins.$orange-40;
   }
   svg{
-    fill: $orange-40;
+    fill: mixins.$orange-40;
   }
 }
 
 [class*='PageTabs-module--selected-item']{  
   [class*='PageTabs-module--link']{
-      border-top: 3px solid $orange-40 !important;
+      border-top: 3px solid mixins.$orange-40 !important;
   }
 }
 
@@ -119,7 +123,7 @@ div [class*='Video-module--video-button']{
 .#{$prefix}--tile--clickable,
   .#{$prefix}--tile--expandable {
     &:focus {
-      @include focus-outline('outline');
+      @include focus-outline.focus-outline('outline');
     }
 
     &:hover,
@@ -132,15 +136,15 @@ div [class*='Video-module--video-button']{
 
 [class*='PageHeader-module--page-header']{
   background: url(../images/shopify-partner.png) no-repeat !important;  
-  background-color: $carbon--purple-70 !important;
-  color: $text-04 !important;
+  background-color: theme.$carbon--purple-70 !important;
+  color: theme.$text-04 !important;
 
-  @include carbon--breakpoint('md') {
+  @include breakpoint.breakpoint('md') {
     background-size: 28% !important; 
     background-position: 80% 20% !important;
   }
 
-  @include carbon--breakpoint('sm') {
+  @include breakpoint.breakpoint('sm') {
     background-size: 70% !important; 
     background-position: 110% -50% !important;
 
@@ -153,7 +157,7 @@ div [class*='Video-module--video-button']{
 }
 
 [class*='FourOhFour-module--heading']{  
-  @include carbon--type-style('expressive-heading-04', true);
-    margin-bottom: $spacing-06;
+  @include type.type-style('expressive-heading-04', true);
+    margin-bottom: spacing.$spacing-06;
     padding-top: 5rem;
 }
